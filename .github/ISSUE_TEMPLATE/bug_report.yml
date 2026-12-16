@@ -1,0 +1,57 @@
+name: Report a bug
+description: Something in the workbook or website doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+        **Please don't include your real amounts, account numbers or other personal details.**
+        Use made-up numbers to show the problem.
+  - type: input
+    id: version
+    attributes:
+      label: Workbook version
+      description: On the "Start here" tab, under About.
+      placeholder: "0.1.0"
+  - type: dropdown
+    id: app
+    attributes:
+      label: Where did you open it?
+      options:
+        - Microsoft Excel (Windows)
+        - Microsoft Excel (Mac)
+        - Excel on a phone or tablet
+        - Google Sheets (web)
+        - Google Sheets (phone app)
+        - LibreOffice
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: tab
+    attributes:
+      label: Which tab?
+      options:
+        - Start here
+        - Setup
+        - Budget
+        - Month
+        - Log
+        - Debts
+        - Savings
+        - Electricity
+        - Reference
+        - The website
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead (an error like #VALUE!, a wrong total...).
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot (optional)
+      description: Paste a screenshot, with any personal numbers covered up.

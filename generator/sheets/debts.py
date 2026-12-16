@@ -216,7 +216,7 @@ def build(wb, data=None):
     chk.font = s.note
     ws.conditional_formatting.add(
         f"D{_ROW_IN_BUDGET}",
-        FormulaRule(formula=[f"ABS($C${_ROW_IN_BUDGET}-$C${_ROW_PAYING})>=0.01"], fill=s.warn_fill))
+        FormulaRule(formula=[f"ABS($C${_ROW_IN_BUDGET}-$C${_ROW_PAYING})>=0.01"], fill=s.cf_warn))
 
     # ---- Lump sums ---------------------------------------------------------
     c.heading(ws, f"B{_ROW_LUMP_HEAD}", T["lumps_heading"])

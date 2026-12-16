@@ -16,7 +16,7 @@ PRIVACY = (
     "Your numbers never leave your device."
 )
 
-SITE_URL = ""  # set once the GitHub Pages address is decided
+SITE_URL = "https://rubenolicarvalho.github.io/sa-budget-toolkit/"
 
 # Companion app: works out PAYE from gross pay and how much rent is affordable.
 RENT_PLANNER_URL = "https://rubenolicarvalho.github.io/rent-planner/"

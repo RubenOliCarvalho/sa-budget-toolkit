@@ -1,0 +1,40 @@
+name: Release
+
+# Push a tag like v0.1.0 to build the workbooks and publish them as a GitHub release.
+# The website's download buttons point to the latest release's files.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements.txt
+      - name: Check the tag matches the workbook version
+        run: |
+          VERSION=$(python -c "from generator import VERSION; print(VERSION)")
+          test "v$VERSION" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME but VERSION is $VERSION"; exit 1; }
+      - run: python -m pytest -q
+      - run: python -m generator.build
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY' > notes.md
+          import re, os
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          m = re.search(rf"## \[{re.escape(tag)}\][^\n]*\n(.*?)(?=\n## \[|\Z)", text, re.S)
+          print((m.group(1).strip() if m else "See CHANGELOG.md.") +
+                "\n\n**A planning tool, not financial advice.** Check figures with SARS, your bank and your providers.")
+          PY
+          gh release create "$GITHUB_REF_NAME" dist/*.xlsx --title "SA Budget Toolkit $GITHUB_REF_NAME" --notes-file notes.md

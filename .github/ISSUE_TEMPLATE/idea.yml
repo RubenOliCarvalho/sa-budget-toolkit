@@ -1,0 +1,14 @@
+name: Suggest an idea
+description: A feature, a missing budget line, or something that could be clearer.
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please don't include your real amounts, account numbers or other personal details."
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like, and what would it help you do?
+    validations:
+      required: true

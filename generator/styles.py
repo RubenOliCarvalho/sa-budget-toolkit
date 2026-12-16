@@ -82,3 +82,13 @@ total_fill = PatternFill("solid", fgColor="F5F7FA")   # light grey for totals
 alert_fill = PatternFill("solid", fgColor="FDE2E1")   # pale red for warnings
 _rule_top = Side(style="thin", color=INK)
 total_border = Border(top=_rule_top)
+
+
+def cf_fill(hex_rgb):
+    """Fill for conditional formatting. Excel reads a conditional fill's colour
+    from the background colour, so set both start and end colours."""
+    return PatternFill(fill_type="solid", start_color=hex_rgb, end_color=hex_rgb)
+
+
+cf_alert = cf_fill("FDE2E1")
+cf_warn = cf_fill(WARN_FILL)

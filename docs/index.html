@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SA Budget Toolkit: a free payday budget workbook for South Africans</title>
+  <meta name="description" content="A free Excel budget workbook for salaried South Africans. Plan every rand on payday, see your debt-free date, and track prepaid electricity. Works in Excel, Google Sheets and LibreOffice. No sign-up; your numbers stay on your device.">
+  <meta property="og:title" content="SA Budget Toolkit">
+  <meta property="og:description" content="Plan every rand on payday. A free budget workbook for salaried South Africans.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rubenolicarvalho.github.io/sa-budget-toolkit/">
+  <meta property="og:image" content="https://rubenolicarvalho.github.io/sa-budget-toolkit/img/budget-summary.webp">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="SA Budget Toolkit, back to top">
+      <img src="favicon.svg" alt="" width="28" height="28">
+      <span>SA Budget Toolkit</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#features">What it does</a>
+      <a href="#tour">Tour</a>
+      <a href="#start">Get started</a>
+      <a href="#faq">Questions</a>
+      <a class="nav-cta" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Free · Excel, Google Sheets, LibreOffice</p>
+        <h1>Plan every rand <span class="accent">on payday.</span></h1>
+        <p class="lead">
+          A budget workbook built for salaried South Africans. Decide where your next pay goes
+          before it arrives, see what to move to each account, and know the month you'll be debt-free.
+        </p>
+        <div class="cta-row" id="download">
+          <a class="btn btn-primary" href="https://github.com/RubenOliCarvalho/sa-budget-toolkit/releases/latest/download/sa-budget-toolkit-blank.xlsx">
+            Download the workbook
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/RubenOliCarvalho/sa-budget-toolkit/releases/latest/download/sa-budget-toolkit-example.xlsx">
+            Download a filled-in example
+          </a>
+        </div>
+        <ul class="trust">
+          <li>No sign-up, no macros</li>
+          <li>Works offline</li>
+          <li>Your numbers never leave your device</li>
+        </ul>
+      </div>
+      <figure class="hero-shot">
+        <div class="window">
+          <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Budget</span></div>
+          <img src="img/budget-summary.webp" width="1200" height="1149"
+               alt="The Budget tab: income, money left after the plan, where the money goes by group, and the transfers to make the day after payday.">
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="section-lead">Eight tabs, each answering one question you actually ask about money.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Plans payday to payday</h3>
+          <p>Your "January" runs from the December payday to the day before January's. Pay came early? Set the dates yourself.</p>
+        </article>
+        <article class="card">
+          <h3>Says what to transfer</h3>
+          <p>Choose the account or pocket each amount lives in. The workbook lists what to move where the day after payday.</p>
+        </article>
+        <article class="card">
+          <h3>Keeps a buffer</h3>
+          <p>Shows the money left after the plan, as rands and as a % of income, and warns you when it gets too thin.</p>
+        </article>
+        <article class="card">
+          <h3>Tracks the month</h3>
+          <p>Log spending in a simple list. See planned, spent and remaining for each group, and where the month will end.</p>
+        </article>
+        <article class="card">
+          <h3>Gives a debt-free date</h3>
+          <p>Avalanche, snowball or your own order. See the month each debt ends, and what a bonus or tax refund does to it.</p>
+        </article>
+        <article class="card">
+          <h3>Builds savings</h3>
+          <p>An emergency fund measured in months of essential costs, and sinking funds for Christmas, school uniforms and the car service.</p>
+        </article>
+        <article class="card">
+          <h3>Prices your electricity</h3>
+          <p>Works out your real cost per unit from your prepaid receipts, your daily use, and the day the units run out.</p>
+        </article>
+        <article class="card">
+          <h3>Knows South Africa</h3>
+          <p>Default lines for medical aid, funeral cover, family support, stokvels and taxi fares, plus this tax year's SARS figures.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tour -->
+  <section id="tour" class="section section-alt">
+    <div class="wrap">
+      <h2>Take a look</h2>
+      <p class="section-lead">Screenshots of the example workbook, filled in for a fictional person earning R25,000 after tax.</p>
+
+      <div class="tour">
+        <input type="radio" name="tour" id="t-budget" checked>
+        <input type="radio" name="tour" id="t-lines">
+        <input type="radio" name="tour" id="t-month">
+        <input type="radio" name="tour" id="t-debts">
+        <input type="radio" name="tour" id="t-savings">
+        <input type="radio" name="tour" id="t-electricity">
+        <input type="radio" name="tour" id="t-setup">
+
+        <div class="tour-tabs" role="tablist">
+          <label for="t-budget">Budget</label>
+          <label for="t-lines">Budget lines</label>
+          <label for="t-month">Month</label>
+          <label for="t-debts">Debts</label>
+          <label for="t-savings">Savings</label>
+          <label for="t-electricity">Electricity</label>
+          <label for="t-setup">Setup</label>
+        </div>
+
+        <div class="tour-panels">
+          <figure class="panel p-budget">
+            <a href="img/budget-summary.webp" title="Open full size"><img loading="lazy" src="img/budget-summary.webp" width="1200" height="1149" alt="Budget tab summary"></a>
+            <figcaption><strong>Budget.</strong> Income, what's planned and what's left. The split shows each group as a % of take-home pay, with housing flagged above about 30%. Below it, the transfers for the day after payday.</figcaption>
+          </figure>
+          <figure class="panel p-lines">
+            <a href="img/budget-lines.webp" title="Open full size"><img loading="lazy" src="img/budget-lines.webp" width="1200" height="824" alt="Budget lines grouped by housing, utilities, health and more"></a>
+            <figcaption><strong>Budget lines.</strong> South African default lines you can rename, with spare rows in every group. Yearly costs are turned into a monthly amount, and each line has a "Save in" account.</figcaption>
+          </figure>
+          <figure class="panel p-month">
+            <a href="img/month.webp" title="Open full size"><img loading="lazy" src="img/month.webp" width="1200" height="927" alt="Month tab: planned, spent so far and remaining per group"></a>
+            <figcaption><strong>Month.</strong> Planned, spent and remaining per group. Amber means a group is being used faster than the month is passing; red means it's over the plan.</figcaption>
+          </figure>
+          <figure class="panel p-debts">
+            <a href="img/debts.webp" title="Open full size"><img loading="lazy" src="img/debts.webp" width="1200" height="947" alt="Debts tab with payoff months and debt-free date"></a>
+            <figcaption><strong>Debts.</strong> The month each debt ends, the interest and fees it will cost, and your debt-free date. Change the method or add a lump sum and watch the dates move.</figcaption>
+          </figure>
+          <figure class="panel p-savings">
+            <a href="img/savings.webp" title="Open full size"><img loading="lazy" src="img/savings.webp" width="1200" height="1298" alt="Savings tab with emergency fund and sinking funds"></a>
+            <figcaption><strong>Savings.</strong> How many months your emergency fund covers and when you'll reach the target, plus what to put away each month for costs you know are coming.</figcaption>
+          </figure>
+          <figure class="panel p-electricity">
+            <a href="img/electricity.webp" title="Open full size"><img loading="lazy" src="img/electricity.webp" width="1200" height="1305" alt="Electricity tab with price per unit and run-out date"></a>
+            <figcaption><strong>Electricity.</strong> Meter readings and top-ups give your real price per unit, units a day, a monthly estimate against your budget, and the day you'll run out.</figcaption>
+          </figure>
+          <figure class="panel p-setup">
+            <a href="img/setup.webp" title="Open full size"><img loading="lazy" src="img/setup.webp" width="1200" height="879" alt="Setup tab with pay, dates and accounts"></a>
+            <figcaption><strong>Setup.</strong> Your net pay, this budget month's dates and the names of your accounts. Last month's leftover is carried in for you.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section id="why" class="section">
+    <div class="wrap why-grid">
+      <div>
+        <h2>Why use this one?</h2>
+        <p class="section-lead">Most budget templates are built for someone else's life. This one starts from how money works here.</p>
+      </div>
+      <ul class="why-list">
+        <li><strong>A plan, not a diary.</strong> You decide on payday where each rand goes. Tracking only shows whether the plan held.</li>
+        <li><strong>Irregular costs stop being emergencies.</strong> Christmas, school uniforms and the annual excess become small monthly amounts.</li>
+        <li><strong>Money in the right account.</strong> Pockets and savings accounts make money harder to spend by accident. The workbook tells you what goes where.</li>
+        <li><strong>Debt with a date.</strong> A month you can circle on the calendar is more motivating than a balance.</li>
+        <li><strong>Hard to break.</strong> Formulas are protected, every section has spare rows, and nothing needs inserting.</li>
+        <li><strong>Private and checkable.</strong> No macros, no links, no accounts. Every number traces back to something you typed.</li>
+        <li><strong>Free and open.</strong> The workbook is built from open-source code and tested in Excel, LibreOffice and Google Sheets.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Start -->
+  <section id="start" class="section section-alt">
+    <div class="wrap">
+      <h2>Start in about 15 minutes</h2>
+      <div class="steps-grid">
+        <ol class="steps">
+          <li><strong>Download</strong> the workbook. Open the example too, if you want to see it filled in.</li>
+          <li><strong>Setup:</strong> enter your payday, your net pay (what lands in the bank) and your account names.</li>
+          <li><strong>Set the dates</strong> of this budget month: this payday to the day before the next.</li>
+          <li><strong>Budget:</strong> work down the lines. Type an amount, rename a line, or leave it blank. Blue cells are yours.</li>
+          <li><strong>Check the buffer.</strong> Aim to keep a few percent of your pay unplanned.</li>
+          <li><strong>Make the transfers</strong> the day after payday, then log spending on the Log tab as you go.</li>
+        </ol>
+        <div class="callout">
+          <h3>Using Google Sheets or a phone?</h3>
+          <ol>
+            <li>Upload the file to Google Drive.</li>
+            <li>Open it and choose <em>File → Save as Google Sheets</em>.</li>
+            <li>Set <em>File → Settings → Locale</em> to <em>South Africa</em>.</li>
+          </ol>
+          <p>The Google Sheets app on Android and iPhone then works with the same file. Logging spending on the phone is quick; setting up is easier on a computer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="wrap narrow">
+      <h2>Questions</h2>
+      <details>
+        <summary>Is it really free?</summary>
+        <p>Yes. No trial, no sign-up, no adverts. The workbook is licensed under CC BY 4.0, so you can share and adapt it, with credit.</p>
+      </details>
+      <details>
+        <summary>Does it send my information anywhere?</summary>
+        <p>No. It's a plain spreadsheet file with no macros and no external links. It works offline, and your numbers stay in your copy. This website has no analytics or cookies either.</p>
+      </details>
+      <details>
+        <summary>Does it work out my tax?</summary>
+        <p>No: you budget with your net pay, the amount that lands in the bank. To estimate PAYE from a gross salary, or how much rent you can afford, try the companion <a href="https://rubenolicarvalho.github.io/rent-planner/">rent planner</a>. The Reference tab lists this tax year's SARS figures, such as the medical tax credit and the tax-free savings limits.</p>
+      </details>
+      <details>
+        <summary>I'm paid weekly, or my income changes every month.</summary>
+        <p>Version 1 is built for one monthly salary. You can still use it by entering a typical month, but irregular income and households are planned for later versions.</p>
+      </details>
+      <details>
+        <summary>I'm struggling with my debt repayments.</summary>
+        <p>The Debts tab is a calculator, not debt counselling. If you can't make your payments, speak to an NCR-registered debt counsellor: find one at <a href="https://www.ncr.org.za">ncr.org.za</a>.</p>
+      </details>
+      <details>
+        <summary>Can I add rows?</summary>
+        <p>Please don't insert rows: it's the most common way spreadsheets break. Every section has spare rows already counted in the totals. Rename or clear a line instead.</p>
+      </details>
+      <details>
+        <summary>Why is the sheet protected?</summary>
+        <p>So formulas can't be typed over by accident. There's no password: you can switch protection off in your spreadsheet app's menu if you really need to.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Feedback -->
+  <section id="feedback" class="section section-alt">
+    <div class="wrap feedback">
+      <div>
+        <h2>Found a bug? Got an idea?</h2>
+        <p>Tell me on GitHub. A free account lets you open an issue, and you can follow what happens to it.</p>
+        <p class="small">Please don't include your real amounts, account numbers or other personal details. Describe the problem with made-up numbers instead.</p>
+      </div>
+      <div class="feedback-actions">
+        <a class="btn btn-primary" href="https://github.com/RubenOliCarvalho/sa-budget-toolkit/issues/new?template=bug_report.yml">Report a bug</a>
+        <a class="btn btn-ghost" href="https://github.com/RubenOliCarvalho/sa-budget-toolkit/issues/new?template=idea.yml">Suggest an idea</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="disclaimer"><strong>A planning tool, not financial advice.</strong> Check figures with SARS, your bank and your providers.</p>
+      <p>Works offline. No macros, no external links. Your numbers never leave your device. This site uses no cookies or analytics.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="https://github.com/RubenOliCarvalho/sa-budget-toolkit">Source code</a></li>
+      <li><a href="https://github.com/RubenOliCarvalho/sa-budget-toolkit/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/RubenOliCarvalho/sa-budget-toolkit/releases">All releases</a></li>
+      <li><a href="https://rubenolicarvalho.github.io/rent-planner/">Rent planner</a></li>
+      <li>Workbook: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Code: <a href="https://github.com/RubenOliCarvalho/sa-budget-toolkit/blob/main/LICENSE">MIT</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

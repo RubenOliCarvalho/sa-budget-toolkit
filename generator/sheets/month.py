@@ -65,6 +65,9 @@ def _spent(group_expr, start, end):
 
 def build(wb, data=None):
     closed = (data or {}).get("closed_months", [])
+    # "today" is only set when building screenshots, to show a month part-way through.
+    fixed = (data or {}).get("today")
+    today = f"DATE({fixed.year},{fixed.month},{fixed.day})" if fixed else "TODAY()"
     ws = c.new_sheet(
         wb, SHEET, T["title"], T["subtitle"],
         {"A": 3, "B": 34, "C": 15, "D": 15, "E": 15, "F": 15, "G": 15, "H": 30},
@@ -94,7 +97,7 @@ def build(wb, data=None):
     ready = f'OR({START}="",{END}="")'
     c.text(ws, f"B{_ROW_DAYS}", T["days_gone"])
     c.formula(ws, f"C{_ROW_DAYS}",
-              f'=IF({ready},"",MAX(0,MIN(TODAY(),{END})-{START}+1))', s.FMT_DAY)
+              f'=IF({ready},"",MAX(0,MIN({today},{END})-{START}+1))', s.FMT_DAY)
     c.formula(ws, f"D{_ROW_DAYS}", f'=IF({ready},"","/ "&({END}-{START}+1))')
     c.text(ws, f"B{_ROW_GONE}", T["month_gone"])
     c.formula(ws, f"C{_ROW_GONE}",
@@ -123,10 +126,10 @@ def build(wb, data=None):
     first, last = _ROW_FIRST, _ROW_TOTAL - 1
     used = f"F{first}:F{last}"
     ws.conditional_formatting.add(
-        used, FormulaRule(formula=[f"AND(ISNUMBER(F{first}),F{first}>1)"], fill=s.alert_fill, stopIfTrue=True))
+        used, FormulaRule(formula=[f"AND(ISNUMBER(F{first}),F{first}>1)"], fill=s.cf_alert, stopIfTrue=True))
     ws.conditional_formatting.add(
         used, FormulaRule(formula=[f"AND(ISNUMBER(F{first}),ISNUMBER($C${_ROW_GONE}),F{first}>$C${_ROW_GONE})"],
-                          fill=s.warn_fill))
+                          fill=s.cf_warn))
 
     r = _ROW_TOTAL
     c.text(ws, f"B{r}", T["total"], s.body_bold)
@@ -152,7 +155,7 @@ def build(wb, data=None):
     c.note(ws, f"D{_ROW_PROJ_LEFT}", T["projected_note"])
     ws.merge_cells(f"D{_ROW_PROJ_LEFT}:H{_ROW_PROJ_LEFT}")
     ws.conditional_formatting.add(
-        f"C{_ROW_PROJ_LEFT}", FormulaRule(formula=[f"$C${_ROW_PROJ_LEFT}<0"], fill=s.alert_fill))
+        f"C{_ROW_PROJ_LEFT}", FormulaRule(formula=[f"$C${_ROW_PROJ_LEFT}<0"], fill=s.cf_alert))
 
     # ---- Closed months -----------------------------------------------------
     c.heading(ws, f"B{_ROW_CLOSED_HEAD}", T["closed_heading"])

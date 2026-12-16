@@ -163,7 +163,7 @@ def build(wb, data=None):
     )
     ws.conditional_formatting.add(
         f"C{_ROW_CHECK}",
-        FormulaRule(formula=[f'$C${_ROW_CHECK}<>"{T["check_ok"]}"'], fill=s.alert_fill),
+        FormulaRule(formula=[f'$C${_ROW_CHECK}<>"{T["check_ok"]}"'], fill=s.cf_alert),
     )
 
     # ---- Where the money goes ---------------------------------------------
@@ -181,7 +181,7 @@ def build(wb, data=None):
         if group["key"] == "housing":
             ws.conditional_formatting.add(
                 f"D{row}",
-                FormulaRule(formula=[f'AND(ISNUMBER(D{row}),D{row}>{HOUSING_GUIDE_PCT})'], fill=s.warn_fill),
+                FormulaRule(formula=[f'AND(ISNUMBER(D{row}),D{row}>{HOUSING_GUIDE_PCT})'], fill=s.cf_warn),
             )
     tr = _ROW_SPLIT_TOTAL
     c.text(ws, f"B{tr}", T["split_total"], s.body_bold)

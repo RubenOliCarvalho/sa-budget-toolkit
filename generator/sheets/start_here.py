@@ -79,7 +79,10 @@ def build(wb: Workbook, data: dict | None = None) -> None:
         (T["licence_label"], T["licence_text"]),
     ):
         ws.cell(row=row, column=2, value=label).font = s.body_bold
-        ws.cell(row=row, column=3, value=value).font = s.body
+        cell = ws.cell(row=row, column=3, value=value)
+        cell.font = s.body
+        if str(value).startswith("http"):
+            cell.hyperlink = value
         row += 1
     ws.cell(row=row, column=2, value=T["rent_planner_label"]).font = s.body_bold
     link = ws.cell(row=row, column=3, value=T["rent_planner_text"] + RENT_PLANNER_URL)

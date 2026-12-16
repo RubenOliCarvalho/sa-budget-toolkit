@@ -41,3 +41,14 @@ and the project uses [semantic versioning](https://semver.org/).
 - The test suite can recalculate the workbooks in LibreOffice (headless) and in Microsoft Excel,
   including Excel with South African separators. GitHub Actions now also runs the tests in LibreOffice.
 - `TESTING.md`: how to run each engine, and a manual checklist for Google Sheets (web and Android).
+- Website in `docs/` (GitHub Pages): what the workbook does, a screenshot tour, why use it,
+  how to start, Google Sheets steps, questions, and bug reports through GitHub Issues.
+  No cookies or analytics.
+- `tools/screenshots.py` takes the website's screenshots from the example workbook in Excel.
+- GitHub issue forms for bugs and ideas, and a release workflow that builds the workbooks and
+  attaches them to a GitHub release when a version tag is pushed.
+- "Start here" links to the website.
+
+### Fixed
+- Conditional highlights (low buffer, housing over 30%, month pace, debts check) were invisible
+  in Excel because the fill colour was stored in the wrong field.

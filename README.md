@@ -15,7 +15,9 @@ savings and prepaid electricity.
 
 ## Download
 
-Downloads will be published on the GitHub Releases page from v0.1.0.
+Website: https://rubenolicarvalho.github.io/sa-budget-toolkit/
+
+The workbooks are attached to each [GitHub release](https://github.com/RubenOliCarvalho/sa-budget-toolkit/releases).
 
 ## Building the workbook
 
@@ -52,7 +54,7 @@ generator/        Python code that builds the workbooks
 reference/        SA tax figures and limits, with sources
 tests/            build and formula tests
 tools/            recalculate a workbook in Excel or LibreOffice
-docs/             website (GitHub Pages)
+docs/             website (GitHub Pages; images made by tools/screenshots.py)
 dist/             build output (git-ignored)
 ```
 
