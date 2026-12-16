@@ -48,6 +48,7 @@ REF = {
     "check": f"{SHEET}!$C${_ROW_CHECK}",
     # filled in by build(): group key -> total cell, line key -> row, etc.
     "group_total": {},
+    "group_total_abs": {},
     "split_pct": {},
     "line_row": {},
     "transfer": [],          # [(name cell, amount cell)] for accounts 2..6
@@ -128,6 +129,7 @@ def build(wb, data=None):
             ws[f"{col}{r}"].fill = s.total_fill
             ws[f"{col}{r}"].border = s.total_border
         REF["group_total"][group["key"]] = f"E{r}"
+        REF["group_total_abs"][group["key"]] = f"{SHEET}!$E${r}"
         r += 2
     last_line = r - 3
     REF["lines_first"], REF["lines_last"] = first_line, last_line

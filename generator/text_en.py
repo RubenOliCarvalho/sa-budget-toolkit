@@ -46,7 +46,9 @@ START_HERE = {
         "Choose the account each amount is saved in ('Save in').",
         "Check the money left after the plan. Aim for a buffer of a few percent.",
         "The day after payday, make the transfers listed under the plan.",
-        "During the month, log spending on the Month tab and watch what's remaining.",
+        "During the month, log spending on the Log tab. The Month tab shows what's left in each group.",
+        "At the end of the month, record what was actually left under Closed months (Month tab), "
+        "then enter the new month's dates on Setup.",
     ],
     "key_heading": "Colour key",
     "key_input_sample": "Blue text, pale fill",
@@ -223,3 +225,68 @@ GROUPS = [
 ]
 
 SPARE_ROWS_PER_GROUP = 10
+
+TRANSFER = "Transfer between my accounts"
+
+LOG = {
+    "sheet_name": "Log",
+    "title": "Spending log",
+    "subtitle": "One row per purchase or payment. Add new ones in the next empty row.",
+    "help": [
+        "Log money when it leaves your control: spent, paid to a debt, or put into savings.",
+        "Moving money between your own accounts or pockets is not spending: choose '" + TRANSFER + "'. "
+        "Setting money aside for a yearly cost is a transfer too; log the cost when you pay it.",
+        "Credit card: log what you buy under its group. A repayment that clears this month's card "
+        "spending is a transfer; only the part that pays off older debt goes under Debt.",
+        "Refunds: enter a minus amount in the same group.",
+    ],
+    "col_date": "Date",
+    "col_what": "What",
+    "col_group": "Group",
+    "col_amount": "Amount",
+    "col_from": "Paid from",
+    "col_notes": "Notes",
+}
+
+MONTH = {
+    "sheet_name": "Month",
+    "title": "Month",
+    "subtitle": "How this budget month is going, compared with the plan.",
+    "select_heading": "Month to show",
+    "select_start": "Starts on",
+    "select_end": "Ends on",
+    "select_note": "Leave both blank to show this budget month (from Setup).",
+    "showing": "Showing",
+    "dates": "From / to",
+    "days_gone": "Days gone",
+    "month_gone": "Share of the month gone",
+    "table_heading": "Planned and spent",
+    "col_group": "Group",
+    "col_planned": "Planned",
+    "col_spent": "Spent so far",
+    "col_remaining": "Remaining",
+    "col_used": "% used",
+    "col_expected": "Expected by month end",
+    "total": "Total",
+    "transfers": "Transfers logged (not spending)",
+    "used_note": "Amber: used faster than the month is going. Red: over the plan.",
+    "end_heading": "End of the month",
+    "income": "Income this month (from Setup)",
+    "planned_left": "Money left in the plan",
+    "projected_left": "Projected money left at month end",
+    "projected_note": "Assumes every group still spends at least its plan.",
+    "closed_heading": "Closed months",
+    "closed_note": (
+        "At the end of each budget month, check your balances and write down what was actually left. "
+        "Setup carries it into the month that starts the next day."
+    ),
+    "col_c_start": "Starts on",
+    "col_c_end": "Ends on",
+    "col_c_name": "Month",
+    "col_c_spent": "Spent (from log)",
+    "col_c_left": "Money actually left",
+    "col_c_notes": "Notes",
+}
+
+SETUP["carry"] = "Carried over from last month"
+SETUP["carry_note"] = "Worked out from Closed months on the Month tab."

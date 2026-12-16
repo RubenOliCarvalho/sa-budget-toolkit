@@ -5,14 +5,15 @@ built straight from the sample data (not from the workbook).
 """
 
 import math
+from datetime import timedelta
 
 import formulas
 import pytest
 
 from generator.build import build_workbook, save
 from generator.sample_data import EXAMPLE
-from generator.sheets import budget
-from generator.text_en import BUDGET as T, FREQ_YEARLY, GROUPS
+from generator.sheets import budget, month, setup
+from generator.text_en import BUDGET as T, FREQ_YEARLY, GROUPS, TRANSFER
 
 
 def recalc(tmp_path_factory, data, name):
@@ -51,7 +52,9 @@ def is_error(v):
 
 def model(data):
     setup = data["setup"]
-    income = setup["net_salary"] + sum(a for _, a in setup.get("other_income", []))
+    day_before = setup["start"] - timedelta(days=1)
+    carry = sum(m["left"] for m in data.get("closed_months", []) if m["end"] == day_before)
+    income = setup["net_salary"] + carry + sum(a for _, a in setup.get("other_income", []))
     defaults = {key: freq for g in GROUPS for key, _, freq, _ in g["lines"]}
     lines = []  # (group, monthly, save_in)
     for g in GROUPS:
@@ -67,7 +70,14 @@ def model(data):
     by_group = {g["key"]: sum(m for k, m, _ in lines if k == g["key"]) for g in GROUPS}
     accounts = setup["accounts"]
     transfers = {a: sum(m for _, m, s in lines if s == a) for a in accounts[1:] if a}
+    start, end = setup["start"], setup["end"]
+    in_month = [e for e in data.get("log", []) if start <= e["date"] <= end]
+    spent = {g["key"]: sum(e["amount"] for e in in_month if e["group"] == g["name"]) for g in GROUPS}
     return {
+        "carry": carry,
+        "spent": spent,
+        "logged_transfers": sum(e["amount"] for e in in_month if e["group"] == TRANSFER),
+        "projected": income - sum(max(by_group[k], spent[k]) for k in by_group),
         "income": income,
         "planned": planned,
         "left": income - planned,
@@ -118,6 +128,26 @@ def test_example_has_no_errors(example):
     assert not bad
 
 
+def test_example_carries_last_month(example):
+    m = model(EXAMPLE)
+    assert m["carry"] == 350
+    assert math.isclose(cell(example, setup.REF["carry"]), m["carry"])
+
+
+def test_example_month_matches_model(example):
+    m = model(EXAMPLE)
+    for key, amount in m["spent"].items():
+        assert math.isclose(cell(example, month.REF["spent"][key]), amount), key
+    assert math.isclose(cell(example, month.REF["transfers"]), m["logged_transfers"])
+    assert math.isclose(cell(example, month.REF["projected_left"]), m["projected"])
+
+
+def test_example_closed_month_spent_excludes_transfers(example):
+    # The two closed months have no log entries; the current month is not closed.
+    assert cell(example, month.REF["closed_spent"][0]) == 0
+    assert cell(example, month.REF["closed_spent"][2]) == ""
+
+
 # ---- blank workbook -----------------------------------------------------------
 
 def test_blank_has_no_errors(blank):
@@ -129,3 +159,6 @@ def test_blank_shows_sensible_blanks(blank):
     assert cell(blank, budget.REF["planned"]) == 0
     assert cell(blank, budget.REF["left_pct"]) == ""
     assert cell(blank, budget.REF["check"]) == T["check_no_income"]
+    assert cell(blank, setup.REF["carry"]) == 0
+    assert cell(blank, month.REF["total_spent"]) == 0
+    assert cell(blank, month.REF["projected_left"]) == 0

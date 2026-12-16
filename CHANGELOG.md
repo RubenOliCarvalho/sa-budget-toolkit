@@ -18,3 +18,9 @@ and the project uses [semantic versioning](https://semver.org/).
   where the money goes by group, and the transfers to make the day after payday.
 - Example workbook for a fictional person (`sa-budget-toolkit-example.xlsx`).
 - Formula tests that recalculate both workbooks and compare with an independent Python model.
+- Log tab: one row per purchase or payment (date, what, group, amount, paid from), with a
+  "Transfer between my accounts" choice that is not counted as spending.
+- Month tab: planned, spent, remaining and % used per group for any budget month,
+  with warnings when a group is used faster than the month is going or goes over plan,
+  and the projected money left at month end.
+- Closed months: record what was actually left; Setup carries it into the next month's income.

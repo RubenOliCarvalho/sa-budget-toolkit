@@ -7,13 +7,14 @@ prepaid electricity, who supports family. Never put real data here.
 
 from datetime import date
 
+from .text_en import TRANSFER
+
 MAIN, SAVINGS, EMERGENCY, GROCERIES = "Main account", "Savings pocket", "Emergency fund", "Groceries pocket"
 
 EXAMPLE = {
     "setup": {
         "payday": 25,
         "net_salary": 25000,
-        "other_income": [("Left over from last month", 350)],
         # December pay came early, so the January budget month starts on 23 Dec.
         "start": date(2026, 12, 23),
         "end": date(2027, 1, 24),
@@ -53,3 +54,51 @@ EXAMPLE = {
         ],
     },
 }
+
+
+def _d(y, m, day):
+    return date(y, m, day)
+
+
+HOUSING, UTIL, HEALTH, TRANSPORT = "Housing", "Utilities and phone", "Health and insurance", "Transport"
+FAMILY, LIVING, DEBT, SAVE = "Family and children", "Living costs", "Debt", "Savings"
+
+_LOG = [
+    (_d(2026, 12, 23), "Rent", HOUSING, 7400, MAIN),
+    (_d(2026, 12, 23), "Home contents insurance", HOUSING, 120, MAIN),
+    (_d(2026, 12, 23), "To groceries pocket", TRANSFER, 3650, MAIN),
+    (_d(2026, 12, 23), "To savings pocket (yearly costs)", TRANSFER, 500, MAIN),
+    (_d(2026, 12, 23), "Emergency fund", SAVE, 1000, MAIN),
+    (_d(2026, 12, 23), "Sent to parents", FAMILY, 1500, MAIN),
+    (_d(2026, 12, 24), "Supermarket, Christmas shop", LIVING, 1450, GROCERIES),
+    (_d(2026, 12, 27), "Prepaid electricity", UTIL, 350, MAIN),
+    (_d(2026, 12, 28), "Taxi fares, week 1", TRANSPORT, 300, MAIN),
+    (_d(2026, 12, 30), "Phone contract", UTIL, 299, MAIN),
+    (_d(2027, 1, 1), "Personal loan", DEBT, 1480, MAIN),
+    (_d(2027, 1, 1), "Store card", DEBT, 450, MAIN),
+    (_d(2027, 1, 1), "Hospital plan", HEALTH, 1650, MAIN),
+    (_d(2027, 1, 1), "Funeral cover (own policy)", HEALTH, 180, MAIN),
+    (_d(2027, 1, 1), "Funeral cover (parents)", HEALTH, 220, MAIN),
+    (_d(2027, 1, 1), "Fibre", UTIL, 449, MAIN),
+    (_d(2027, 1, 2), "Stokvel", SAVE, 400, MAIN),
+    (_d(2027, 1, 2), "Tax-free savings", SAVE, 500, MAIN),
+    (_d(2027, 1, 3), "Takeaways", LIVING, 180, MAIN),
+    (_d(2027, 1, 4), "Taxi fares, week 2", TRANSPORT, 300, MAIN),
+    (_d(2027, 1, 5), "Clothing sale", LIVING, 650, MAIN),
+    (_d(2027, 1, 6), "Supermarket top-up", LIVING, 620, GROCERIES),
+    (_d(2027, 1, 7), "Streaming", LIVING, 199, MAIN),
+    (_d(2027, 1, 7), "Bank fees", LIVING, 75, MAIN),
+    (_d(2027, 1, 9), "E-hailing", TRANSPORT, 95, MAIN),
+    (_d(2027, 1, 10), "Refund: shirt returned", LIVING, -150, MAIN),
+]
+
+EXAMPLE["log"] = [
+    {"date": d, "what": what, "group": group, "amount": amount, "from": acc}
+    for d, what, group, amount, acc in _LOG
+]
+
+EXAMPLE["closed_months"] = [
+    {"start": _d(2026, 10, 25), "end": _d(2026, 11, 24), "left": 410},
+    {"start": _d(2026, 11, 25), "end": _d(2026, 12, 22), "left": 350,
+     "note": "Carried into January."},
+]

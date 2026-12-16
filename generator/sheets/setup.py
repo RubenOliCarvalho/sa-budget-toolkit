@@ -15,18 +15,19 @@ N_ACCOUNTS = 6
 _ROW_PAY = 5
 _ROW_PAYDAY = 6
 _ROW_SALARY = 7
-_ROW_OTHER_HEAD = 9
-_ROW_OTHER_FIRST = 10
-_ROW_TOTAL = _ROW_OTHER_FIRST + N_OTHER_INCOME          # 14
-_ROW_MONTH_HEAD = _ROW_TOTAL + 2                        # 16
-_ROW_START = _ROW_MONTH_HEAD + 1                        # 17
-_ROW_END = _ROW_START + 1                               # 18
-_ROW_NAME = _ROW_END + 1                                # 19
-_ROW_DAYS = _ROW_NAME + 1                               # 20
-_ROW_ACC_HEAD = _ROW_DAYS + 2                           # 22
-_ROW_ACC_FIRST = _ROW_ACC_HEAD + 1                      # 23
-_ROW_SET_HEAD = _ROW_ACC_FIRST + N_ACCOUNTS + 1         # 30
-_ROW_BUFFER = _ROW_SET_HEAD + 1                         # 31
+_ROW_CARRY = 8
+_ROW_OTHER_HEAD = 10
+_ROW_OTHER_FIRST = 11
+_ROW_TOTAL = _ROW_OTHER_FIRST + N_OTHER_INCOME
+_ROW_MONTH_HEAD = _ROW_TOTAL + 2
+_ROW_START = _ROW_MONTH_HEAD + 1
+_ROW_END = _ROW_START + 1
+_ROW_NAME = _ROW_END + 1
+_ROW_DAYS = _ROW_NAME + 1
+_ROW_ACC_HEAD = _ROW_DAYS + 2
+_ROW_ACC_FIRST = _ROW_ACC_HEAD + 1
+_ROW_SET_HEAD = _ROW_ACC_FIRST + N_ACCOUNTS + 1
+_ROW_BUFFER = _ROW_SET_HEAD + 1
 
 
 def _abs(row, col="C"):
@@ -36,6 +37,7 @@ def _abs(row, col="C"):
 REF = {
     "payday": _abs(_ROW_PAYDAY),
     "net_salary": _abs(_ROW_SALARY),
+    "carry": _abs(_ROW_CARRY),
     "total_income": _abs(_ROW_TOTAL),
     "start": _abs(_ROW_START),
     "end": _abs(_ROW_END),
@@ -62,6 +64,15 @@ def build(wb, data=None):
     c.input_cell(ws, f"C{_ROW_SALARY}", setup.get("net_salary"), s.FMT_RAND)
     c.note(ws, f"D{_ROW_SALARY}", T["net_salary_note"])
 
+    from .month import REF as MONTH  # late import: Month refers back to Setup
+    c.text(ws, f"B{_ROW_CARRY}", T["carry"])
+    c.formula(
+        ws, f"C{_ROW_CARRY}",
+        f'=IF(C{_ROW_START}="",0,SUMIFS({MONTH["closed_left"]},{MONTH["closed_end"]},C{_ROW_START}-1))',
+        s.FMT_RAND,
+    )
+    c.note(ws, f"D{_ROW_CARRY}", T["carry_note"])
+
     c.text(ws, f"B{_ROW_OTHER_HEAD}", T["other_income_heading"], s.body_bold)
     c.note(ws, f"D{_ROW_OTHER_HEAD}", T["other_income_note"])
     other = setup.get("other_income", [])
@@ -74,7 +85,7 @@ def build(wb, data=None):
     c.number_validation(ws, f"C{_ROW_SALARY} {amounts}")
 
     c.text(ws, f"B{_ROW_TOTAL}", T["total_income"], s.body_bold)
-    tot = c.formula(ws, f"C{_ROW_TOTAL}", f"=SUM(C{_ROW_SALARY},{amounts})", s.FMT_RAND, bold=True)
+    tot = c.formula(ws, f"C{_ROW_TOTAL}", f"=SUM(C{_ROW_SALARY}:C{_ROW_CARRY},{amounts})", s.FMT_RAND, bold=True)
     tot.border = s.total_border
     ws[f"B{_ROW_TOTAL}"].border = s.total_border
 
