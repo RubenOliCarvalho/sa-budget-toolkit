@@ -1,0 +1,57 @@
+# SA Budget Toolkit
+
+A free Excel budget workbook for salaried South Africans. Plan each rand of
+your pay on payday, see the money left after the plan, and track your debts,
+savings and prepaid electricity.
+
+- Works in Microsoft Excel, Google Sheets (including on Android) and LibreOffice.
+- No macros, no external links. Works offline.
+- Your numbers never leave your device.
+
+> **A planning tool, not financial advice.** Check figures with SARS, your bank
+> and your providers.
+
+**Status:** early development (milestone M0). Not ready for use yet.
+
+## Download
+
+Downloads will be published on the GitHub Releases page from v0.1.0.
+
+## Building the workbook
+
+The workbooks are generated from Python code, so every change is reviewable.
+
+```sh
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m generator.build
+```
+
+The output goes to `dist/`. Close the workbook in Excel before rebuilding:
+an open file is locked.
+
+Run the tests with:
+
+```sh
+.venv\Scripts\python -m pytest
+```
+
+## Project layout
+
+```
+generator/        Python code that builds the workbooks
+  build.py        entry point
+  styles.py       colours, fonts, number formats
+  text_en.py      all user-facing text (English)
+  sheets/         one module per tab
+  sample_data.py  fictional example person
+reference/        SA tax figures and limits, with sources
+tests/            build and formula tests
+docs/             website (GitHub Pages)
+dist/             build output (git-ignored)
+```
+
+## Licence
+
+- Generator code: [MIT](LICENSE)
+- Workbooks, website and documentation: [CC BY 4.0](LICENSE-CONTENT.md)

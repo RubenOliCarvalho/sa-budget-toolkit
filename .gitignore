@@ -1,0 +1,23 @@
+# Build output (attached to GitHub releases instead)
+dist/
+
+# Never commit hand-edited or personal workbooks
+*.xlsx
+*.xlsm
+*.xls
+*.ods
+~$*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Private working notes and AI assistant settings (kept locally, never committed)
+PROJECT_BRIEF.md
+DECISIONS.md
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+notes/

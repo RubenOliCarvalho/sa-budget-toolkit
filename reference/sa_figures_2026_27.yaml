@@ -1,0 +1,54 @@
+# South African figures used by the workbook's Reference tab.
+#
+# Every value must have a tax year and a source, and must be VERIFIED
+# against the source before release. Unverified values stay null.
+# Update each February/March after the Budget speech.
+
+tax_year: "2026/27"   # 1 March 2026 to 28 February 2027
+
+figures:
+  uif_employee_rate:
+    value: null
+    unit: fraction
+    source: "Department of Employment and Labour / SARS"
+    verified: false
+  uif_monthly_earnings_ceiling:
+    value: null
+    unit: rand_per_month
+    source: "Department of Employment and Labour"
+    verified: false
+  medical_credit_main_and_first_dependant:
+    value: null
+    unit: rand_per_month_each
+    source: "SARS"
+    verified: false
+  medical_credit_additional_dependant:
+    value: null
+    unit: rand_per_month_each
+    source: "SARS"
+    verified: false
+  ra_deduction_rate:
+    value: null
+    unit: fraction_of_income
+    source: "SARS"
+    verified: false
+  ra_deduction_annual_cap:
+    value: null
+    unit: rand_per_year
+    source: "SARS"
+    verified: false
+  tfsa_annual_limit:
+    value: null
+    unit: rand_per_year
+    source: "SARS"
+    verified: false
+  tfsa_lifetime_limit:
+    value: null
+    unit: rand
+    source: "SARS"
+    verified: false
+  two_pot_minimum_withdrawal:
+    value: null
+    unit: rand
+    source: "SARS"
+    verified: false
