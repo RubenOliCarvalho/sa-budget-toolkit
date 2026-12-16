@@ -69,3 +69,157 @@ START_HERE = {
     "licence_label": "Licence",
     "licence_text": "CC BY 4.0: free to use, share and adapt, with credit.",
 }
+
+# Values used inside formulas and dropdowns. Translate together with the
+# dropdown lists: formulas compare against these exact strings.
+FREQ_MONTHLY = "Monthly"
+FREQ_YEARLY = "Yearly"
+FREQ_ONCE = "Once-off"
+FREQUENCIES = [FREQ_MONTHLY, FREQ_YEARLY, FREQ_ONCE]
+
+SETUP = {
+    "sheet_name": "Setup",
+    "title": "Setup",
+    "subtitle": "Fill this in first. Blue cells are yours to type in.",
+    "pay_heading": "Your pay",
+    "payday": "Payday (day of the month)",
+    "payday_note": "The usual day your salary lands, for example 25.",
+    "net_salary": "Net salary",
+    "net_salary_note": "What lands in your bank account, after PAYE, UIF and other deductions.",
+    "other_income_heading": "Other income this month (optional)",
+    "other_income_note": "For example: money left over from last month, maintenance received, side income.",
+    "other_income_placeholder": "",
+    "total_income": "Total income this month",
+    "month_heading": "This budget month",
+    "month_start": "Starts on",
+    "month_start_note": "Usually your payday. If pay came early (often in December), use that date.",
+    "month_end": "Ends on",
+    "month_end_note": "The day before your next payday.",
+    "month_name": "Budget month",
+    "month_name_note": "Named after the month the pay is for (from the end date).",
+    "month_days": "Days in this budget month",
+    "accounts_heading": "Your accounts",
+    "accounts_note": (
+        "Where your money sits: bank accounts, savings pockets, an emergency fund. "
+        "Account 1 is where your salary lands."
+    ),
+    "account_label": "Account {n}",
+    "account_main_label": "Account 1 (salary)",
+    "default_accounts": ["Main account", "Savings pocket", "Emergency fund", "", "", ""],
+    "settings_heading": "Settings",
+    "buffer_warn": "Warn when money left is below",
+    "buffer_warn_note": "As a % of income. A small buffer stops the first surprise from breaking the plan.",
+}
+
+BUDGET = {
+    "sheet_name": "Budget",
+    "title": "Budget",
+    "subtitle": "Decide on payday where each rand of this pay goes.",
+    "month_label": "Budget month",
+    "dates_label": "From / to",
+    "summary_heading": "Summary",
+    "income": "Income this month",
+    "planned": "Planned spending and saving",
+    "left": "Money left after the plan",
+    "left_pct": "Money left, as % of income",
+    "check": "Check",
+    "check_no_income": "Enter your net pay on Setup.",
+    "check_over": "Over-planned: reduce some lines.",
+    "check_low": "Low buffer: try to keep a little more unplanned.",
+    "check_ok": "OK",
+    "split_heading": "Where the money goes",
+    "split_group": "Group",
+    "split_amount": "Per month",
+    "split_pct": "% of income",
+    "split_guide": "Rule of thumb",
+    "split_total": "Total planned",
+    "transfers_heading": "Transfers the day after payday",
+    "transfers_account": "Move to",
+    "transfers_amount": "Amount",
+    "transfers_stays": "Stays in",
+    "transfers_main_fallback": "Account 1",
+    "lines_heading": "Your plan",
+    "lines_note": (
+        "Type amounts in the blue cells. Rename any line. Leave unused lines blank. "
+        "Don't insert rows: use the spare rows in each group."
+    ),
+    "col_line": "Line",
+    "col_amount": "Amount",
+    "col_freq": "How often",
+    "col_monthly": "Per month",
+    "col_save_in": "Save in",
+    "col_notes": "Notes",
+    "group_total": "Total {name}",
+    "freq_help": (
+        "Monthly: paid every month. Yearly: the workbook sets aside a twelfth each month. "
+        "Once-off: counted in full this month only."
+    ),
+}
+
+# Budget groups and their default lines: (key, label, frequency, note).
+# Keys are stable identifiers used by sample data and tests; labels can change.
+GROUPS = [
+    {"key": "housing", "name": "Housing", "guide": "Under about 30% of take-home pay", "lines": [
+        ("rent", "Rent or bond", FREQ_MONTHLY, ""),
+        ("levies", "Levies", FREQ_MONTHLY, "Sectional title or estate."),
+        ("rates", "Rates and taxes", FREQ_MONTHLY, "Owners only."),
+        ("home_ins", "Home contents or building insurance", FREQ_MONTHLY, ""),
+    ]},
+    {"key": "utilities", "name": "Utilities and phone", "guide": "", "lines": [
+        ("electricity", "Prepaid electricity", FREQ_MONTHLY, "Check against the Electricity tab."),
+        ("water", "Water and refuse", FREQ_MONTHLY, "Skip if included in rent or levy."),
+        ("internet", "Internet (fibre or LTE)", FREQ_MONTHLY, ""),
+        ("phone", "Phone contract or airtime", FREQ_MONTHLY, ""),
+        ("data", "Data bundles", FREQ_MONTHLY, ""),
+    ]},
+    {"key": "health", "name": "Health and insurance", "guide": "", "lines": [
+        ("medical_aid", "Medical aid or hospital plan", FREQ_MONTHLY, ""),
+        ("gap_cover", "Gap cover", FREQ_MONTHLY, ""),
+        ("chronic_meds", "Chronic medication", FREQ_MONTHLY, ""),
+        ("day_to_day", "Doctor, dentist, optometrist", FREQ_YEARLY, "When the savings account runs out."),
+        ("life_cover", "Life cover", FREQ_MONTHLY, ""),
+        ("disability", "Disability or income protection", FREQ_MONTHLY, ""),
+        ("funeral", "Funeral cover", FREQ_MONTHLY, "Add a line per policy."),
+        ("car_ins", "Car insurance", FREQ_MONTHLY, ""),
+    ]},
+    {"key": "transport", "name": "Transport", "guide": "", "lines": [
+        ("fuel", "Fuel", FREQ_MONTHLY, ""),
+        ("fares", "Taxi, bus or train fares", FREQ_MONTHLY, ""),
+        ("ehailing", "E-hailing", FREQ_MONTHLY, ""),
+        ("car_service", "Car service and tyres", FREQ_YEARLY, ""),
+        ("licence", "Licence renewal", FREQ_YEARLY, ""),
+    ]},
+    {"key": "family", "name": "Family and children", "guide": "", "lines": [
+        ("school_fees", "School fees", FREQ_MONTHLY, ""),
+        ("uniforms", "School uniforms and stationery", FREQ_YEARLY, "Usually January."),
+        ("aftercare", "Aftercare and school transport", FREQ_MONTHLY, ""),
+        ("family_support", "Family support", FREQ_MONTHLY, "Money sent to parents or relatives."),
+        ("domestic", "Domestic worker", FREQ_MONTHLY, "Register for UIF if over 24 hours a month."),
+    ]},
+    {"key": "living", "name": "Living costs", "guide": "", "lines": [
+        ("groceries", "Groceries", FREQ_MONTHLY, ""),
+        ("household", "Toiletries and household", FREQ_MONTHLY, ""),
+        ("eating_out", "Eating out and takeaways", FREQ_MONTHLY, ""),
+        ("clothing", "Clothing", FREQ_MONTHLY, ""),
+        ("subscriptions", "Subscriptions", FREQ_MONTHLY, "Streaming, cloud, apps."),
+        ("bank_fees", "Bank fees", FREQ_MONTHLY, "Monthly account fees."),
+        ("gifts", "Christmas and birthdays", FREQ_YEARLY, ""),
+        ("personal", "Personal spending money", FREQ_MONTHLY, ""),
+    ]},
+    {"key": "debt", "name": "Debt", "guide": "", "lines": [
+        ("personal_loan", "Personal loan", FREQ_MONTHLY, "Include the monthly service fee."),
+        ("credit_card", "Credit card", FREQ_MONTHLY, "The repayment only, not the card spending."),
+        ("store_card", "Store card", FREQ_MONTHLY, ""),
+        ("vehicle_finance", "Vehicle finance", FREQ_MONTHLY, ""),
+        ("family_loan", "Loan from family", FREQ_MONTHLY, ""),
+    ]},
+    {"key": "savings", "name": "Savings", "guide": "", "lines": [
+        ("emergency", "Emergency fund", FREQ_MONTHLY, "Before investing."),
+        ("ra", "Retirement annuity", FREQ_MONTHLY, "Part of this comes back as a tax refund."),
+        ("tfsa", "Tax-free savings account", FREQ_MONTHLY, "Mind the yearly and lifetime limits."),
+        ("stokvel", "Stokvel", FREQ_MONTHLY, ""),
+        ("other_savings", "Other savings", FREQ_MONTHLY, ""),
+    ]},
+]
+
+SPARE_ROWS_PER_GROUP = 10

@@ -72,3 +72,13 @@ def unlock(cell) -> None:
     cell.fill = input_fill
     cell.border = box
     cell.protection = Protection(locked=False)
+
+FMT_DATE_LONG = "d mmm yyyy"
+FMT_MONTH = "mmmm yyyy"
+FMT_DAY = "0"
+
+group_fill = PatternFill("solid", fgColor="E6F2EE")   # pale green band for group headings
+total_fill = PatternFill("solid", fgColor="F5F7FA")   # light grey for totals
+alert_fill = PatternFill("solid", fgColor="FDE2E1")   # pale red for warnings
+_rule_top = Side(style="thin", color=INK)
+total_border = Border(top=_rule_top)

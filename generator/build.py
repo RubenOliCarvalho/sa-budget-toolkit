@@ -12,13 +12,17 @@ from pathlib import Path
 from openpyxl import Workbook
 
 from . import VERSION
-from .sheets import start_here
+from .sample_data import EXAMPLE
+from .sheets import budget, setup, start_here
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 
 # Tabs in workbook order. Each module exposes build(wb, data).
-SHEETS = [start_here]
+SHEETS = [start_here, setup, budget]
+
+BLANK = "sa-budget-toolkit-blank.xlsx"
+EXAMPLE_FILE = "sa-budget-toolkit-example.xlsx"
 
 
 def build_workbook(data: dict | None = None) -> Workbook:
@@ -45,8 +49,9 @@ def save(wb: Workbook, path: Path) -> Path:
 
 
 def main() -> None:
-    out = save(build_workbook(), DIST / "sa-budget-toolkit-blank.xlsx")
-    print(f"Built {out.relative_to(ROOT)} (v{VERSION}, {out.stat().st_size:,} bytes)")
+    for name, data in ((BLANK, None), (EXAMPLE_FILE, EXAMPLE)):
+        out = save(build_workbook(data), DIST / name)
+        print(f"Built {out.relative_to(ROOT)} (v{VERSION}, {out.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":
