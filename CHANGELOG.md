@@ -24,3 +24,11 @@ and the project uses [semantic versioning](https://semver.org/).
   with warnings when a group is used faster than the month is going or goes over plan,
   and the projected money left at month end.
 - Closed months: record what was actually left; Setup carries it into the next month's income.
+- Debts tab: up to 8 debts with rate, payment and monthly fee; avalanche (default), snowball or
+  own order, with a note explaining the method in use; extra monthly payment and lump sums;
+  a 20-year month-by-month projection with payoff month and interest and fees per debt,
+  the debt-free month, and a check against the Debt group in the Budget.
+- Savings tab: emergency fund target in months of essential costs, months covered, progress and
+  expected date; sinking funds with the amount to save per month.
+- Tests check the debt plan against an independent Python simulation (avalanche and snowball,
+  with extra payments and lump sums).

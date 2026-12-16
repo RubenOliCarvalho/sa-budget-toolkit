@@ -1,4 +1,4 @@
-"""Recalculate the built workbooks with the `formulas` engine and check results.
+"""Budget and Month: recalculated workbook results against an independent model.
 
 The expected numbers come from an independent Python model of the same rules,
 built straight from the sample data (not from the workbook).
@@ -7,45 +7,11 @@ built straight from the sample data (not from the workbook).
 import math
 from datetime import timedelta
 
-import formulas
-import pytest
-
-from generator.build import build_workbook, save
 from generator.sample_data import EXAMPLE
 from generator.sheets import budget, month, setup
 from generator.text_en import BUDGET as T, FREQ_YEARLY, GROUPS, TRANSFER
 
-
-def recalc(tmp_path_factory, data, name):
-    path = save(build_workbook(data), tmp_path_factory.mktemp("wb") / name)
-    solution = formulas.ExcelModel().loads(str(path)).finish().calculate()
-    prefix = f"'[{name.upper()}]"
-    values = {}
-    for key, ranges in solution.items():
-        if not key.upper().startswith(prefix) or ":" in key:
-            continue
-        sheet, cell = key[len(prefix):].split("'!")
-        values[(sheet.upper(), cell.upper())] = ranges.value[0, 0]
-    return values
-
-
-@pytest.fixture(scope="module")
-def example(tmp_path_factory):
-    return recalc(tmp_path_factory, EXAMPLE, "example.xlsx")
-
-
-@pytest.fixture(scope="module")
-def blank(tmp_path_factory):
-    return recalc(tmp_path_factory, None, "blank.xlsx")
-
-
-def cell(values, ref):
-    sheet, addr = ref.split("!")
-    return values[(sheet.upper(), addr.replace("$", "").upper())]
-
-
-def is_error(v):
-    return isinstance(v, formulas.functions.XlError) or (isinstance(v, str) and v.startswith("#"))
+from .conftest import cell
 
 
 # ---- independent model -------------------------------------------------------
@@ -123,11 +89,6 @@ def test_example_has_sensible_buffer_and_housing(example):
     assert cell(example, budget.REF["split_pct"]["housing"]) <= budget.HOUSING_GUIDE_PCT
 
 
-def test_example_has_no_errors(example):
-    bad = {k: v for k, v in example.items() if is_error(v)}
-    assert not bad
-
-
 def test_example_carries_last_month(example):
     m = model(EXAMPLE)
     assert m["carry"] == 350
@@ -149,11 +110,6 @@ def test_example_closed_month_spent_excludes_transfers(example):
 
 
 # ---- blank workbook -----------------------------------------------------------
-
-def test_blank_has_no_errors(blank):
-    bad = {k: v for k, v in blank.items() if is_error(v)}
-    assert not bad
-
 
 def test_blank_shows_sensible_blanks(blank):
     assert cell(blank, budget.REF["planned"]) == 0

@@ -46,6 +46,8 @@ START_HERE = {
         "Choose the account each amount is saved in ('Save in').",
         "Check the money left after the plan. Aim for a buffer of a few percent.",
         "The day after payday, make the transfers listed under the plan.",
+        "List your debts on Debts to see when each one ends, and set your emergency fund "
+        "and yearly costs on Savings.",
         "During the month, log spending on the Log tab. The Month tab shows what's left in each group.",
         "At the end of the month, record what was actually left under Closed months (Month tab), "
         "then enter the new month's dates on Setup.",
@@ -290,3 +292,128 @@ MONTH = {
 
 SETUP["carry"] = "Carried over from last month"
 SETUP["carry_note"] = "Worked out from Closed months on the Month tab."
+
+METHOD_AVALANCHE = "Avalanche"
+METHOD_SNOWBALL = "Snowball"
+METHOD_OWN = "Own order"
+METHODS = [METHOD_AVALANCHE, METHOD_SNOWBALL, METHOD_OWN]
+
+DEBTS = {
+    "sheet_name": "Debts",
+    "title": "Debts",
+    "subtitle": "When each debt ends, and how much sooner with extra payments.",
+    "settings_heading": "Your payoff plan",
+    "method": "Method",
+    "method_now": {
+        METHOD_AVALANCHE: "Avalanche: extra money goes to the highest interest rate first. "
+                          "This costs the least interest overall.",
+        METHOD_SNOWBALL: "Snowball: extra money goes to the smallest balance first. "
+                         "Debts close sooner, which keeps you going, but it costs more interest.",
+        METHOD_OWN: "Own order: extra money follows the numbers in the 'Own order' column (1 first).",
+    },
+    "extra": "Extra payment each month",
+    "extra_note": "On top of the payments below. Add it to the Debt group in your Budget too.",
+    "as_at": "Balances as at",
+    "as_at_note": "The date of the balances below. The projection starts the month after.",
+    "why_heading": "How the methods work",
+    "why": [
+        "Every month, every debt gets its payment. Money left over (your extra payment, any lump sum, "
+        "and the payments of debts already paid off) goes to one debt at a time, in the order of the method.",
+        "Avalanche is the default because it saves the most money: the most expensive debt is cleared first. "
+        "Interest-free loans from family end up last on their own.",
+        "Snowball suits you if quick wins keep you motivated. Own order lets you choose, "
+        "for example to clear a debt with a high monthly fee first.",
+        "Can't make the payments? Speak to an NCR-registered debt counsellor (www.ncr.org.za). "
+        "This sheet is a calculator, not debt counselling.",
+    ],
+    "list_heading": "Your debts",
+    "col_name": "Debt",
+    "col_balance": "Balance now",
+    "col_rate": "Interest rate (yearly)",
+    "col_payment": "Monthly payment",
+    "col_fee": "Monthly fee",
+    "col_own": "Own order",
+    "col_payoff": "Paid off in",
+    "col_months": "Months",
+    "col_cost": "Interest and fees",
+    "col_rank": "Order",
+    "col_key": "(sort key)",
+    "list_note": (
+        "Monthly payment: the instalment you pay, including the service fee. "
+        "Monthly fee: the service fee the lender adds to the balance each month."
+    ),
+    "total": "Total",
+    "not_paid": "Not within 20 years",
+    "summary_heading": "Summary",
+    "debt_free": "Debt-free in",
+    "total_cost": "Total interest and fees from now",
+    "paying": "Paying towards debt each month",
+    "in_budget": "Debt group in your Budget",
+    "budget_check_ok": "Matches your Budget.",
+    "budget_check_diff": "Differs from your Budget: update one of them.",
+    "lumps_heading": "Lump sums (bonus, tax refund, payout)",
+    "lumps_note": "Each goes to the next debt in your order, in the month you enter.",
+    "col_lump_month": "Month",
+    "col_lump_amount": "Amount",
+    "col_lump_what": "What",
+    "proj_heading": "Month-by-month projection",
+    "proj_note": "Worked out for you. Debts are shown in payoff order.",
+    "slot": "Payoff order",
+    "p_name": "Debt",
+    "p_balance": "Balance at start",
+    "p_rate": "Interest rate",
+    "p_payment": "Monthly payment",
+    "p_fee": "Monthly fee",
+    "p_months": "Months with a balance",
+    "p_payoff": "Paid off in",
+    "p_cost": "Interest and fees",
+    "b_due": "Owed before payment",
+    "b_room": "More than the payment",
+    "b_paid": "Paid",
+    "b_balance": "Balance after payment",
+    "col_month": "Month",
+    "col_lump": "Lump sum",
+    "col_available": "Available for debt",
+}
+
+SAVINGS = {
+    "sheet_name": "Savings",
+    "title": "Savings",
+    "subtitle": "An emergency fund first, then money set aside for costs you know are coming.",
+    "ef_heading": "Emergency fund",
+    "ef_note": (
+        "Build this before investing, apart from anything your employer matches. "
+        "It turns a crisis into an inconvenience."
+    ),
+    "col_group": "Group",
+    "col_monthly": "Per month (Budget)",
+    "col_essential": "Essential?",
+    "col_counted": "Counted",
+    "yes": "Yes",
+    "no": "No",
+    "essential_total": "Essential costs per month",
+    "months_target": "Months of costs to aim for",
+    "months_target_note": "Three is a common start; six if your income is less certain.",
+    "target": "Target",
+    "balance": "In the emergency fund now",
+    "covered": "Months covered now",
+    "progress": "Progress",
+    "saving": "Saving each month (Budget line)",
+    "to_go": "Months to reach the target",
+    "reached": "Reached",
+    "no_saving": "Add an amount to the Emergency fund line in your Budget.",
+    "reach_by": "Around",
+    "sf_heading": "Sinking funds",
+    "sf_note": (
+        "Costs that don't come every month: Christmas, school uniforms, a car service, "
+        "a new phone, insurance excess. Save a little each month so they aren't emergencies."
+    ),
+    "col_what": "What",
+    "col_target": "Target",
+    "col_due": "Needed by",
+    "col_saved": "Saved so far",
+    "col_months": "Months left",
+    "col_per_month": "Save per month",
+    "sf_total": "Save per month in total",
+    "sf_total_note": "Make sure your Budget covers this, as Yearly lines or one line in Savings.",
+}

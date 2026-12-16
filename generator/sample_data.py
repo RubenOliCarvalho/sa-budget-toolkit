@@ -102,3 +102,27 @@ EXAMPLE["closed_months"] = [
     {"start": _d(2026, 11, 25), "end": _d(2026, 12, 22), "left": 350,
      "note": "Carried into January."},
 ]
+
+EXAMPLE["debts"] = {
+    "method": "Avalanche",
+    "extra": 0,
+    "as_at": _d(2026, 12, 23),
+    "list": [
+        {"name": "Personal loan", "balance": 38000, "rate": 0.225, "payment": 1480, "fee": 69},
+        {"name": "Store card", "balance": 6500, "rate": 0.21, "payment": 450, "fee": 45},
+        {"name": "Loan from family", "balance": 5000, "rate": 0, "payment": 0, "fee": 0},
+    ],
+    "lumps": [
+        {"what": "Tax refund", "month": _d(2027, 9, 1), "amount": 2500},
+    ],
+}
+
+EXAMPLE["savings"] = {
+    "months_target": 3,
+    "ef_balance": 9500,
+    "funds": [
+        {"what": "Christmas and birthdays", "target": 3600, "due": _d(2027, 12, 1), "saved": 300},
+        {"what": "Optometrist and dentist", "target": 2400, "due": _d(2027, 10, 1), "saved": 200},
+        {"what": "New phone", "target": 4000, "due": _d(2027, 9, 1), "saved": 0},
+    ],
+}
