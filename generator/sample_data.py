@@ -126,3 +126,25 @@ EXAMPLE["savings"] = {
         {"what": "New phone", "target": 4000, "due": _d(2027, 9, 1), "saved": 0},
     ],
 }
+
+# Prepaid electricity: daily readings at 07:00, a top-up between readings,
+# a top-up loaded before a reading, and a gap of several days (away over New Year).
+from datetime import time as _time  # noqa: E402
+
+_AM = _time(7, 0)
+EXAMPLE["electricity"] = [
+    {"date": _d(2026, 12, 23), "time": _AM, "reading": 58.4},
+    {"date": _d(2026, 12, 24), "time": _AM, "reading": 52.3},
+    {"date": _d(2026, 12, 25), "time": _AM, "reading": 44.9},
+    {"date": _d(2026, 12, 26), "time": _AM, "reading": 38.3},
+    {"date": _d(2026, 12, 27), "time": _AM, "reading": 32.3},
+    {"date": _d(2026, 12, 27), "time": _time(18, 30), "paid": 350, "bought": 101.2, "note": "Top-up at the shop"},
+    {"date": _d(2026, 12, 28), "time": _AM, "reading": 127.1},
+    {"date": _d(2026, 12, 29), "time": _AM, "reading": 121.2},
+    {"date": _d(2027, 1, 3), "time": _AM, "reading": 90.7, "note": "Away 30 Dec to 2 Jan"},
+    {"date": _d(2027, 1, 4), "time": _AM, "reading": 84.5},
+    {"date": _d(2027, 1, 5), "time": _AM, "reading": 165.4, "paid": 300, "bought": 86.7,
+     "note": "Top-up loaded, then read"},
+    {"date": _d(2027, 1, 6), "time": _AM, "reading": 159.6},
+    {"date": _d(2027, 1, 7), "time": _AM, "reading": 153.4},
+]

@@ -32,3 +32,9 @@ and the project uses [semantic versioning](https://semver.org/).
   expected date; sinking funds with the amount to save per month.
 - Tests check the debt plan against an independent Python simulation (avalanche and snowball,
   with extra payments and lump sums).
+- Electricity tab: meter readings and top-ups; units used and units a day between readings
+  (top-ups added back, gaps spread over the days); price per unit from receipts; monthly cost
+  estimate against the Budget line; units left, days left and run-out date.
+- Reference tab: 2026/27 figures (UIF, medical tax credit, retirement and tax-free savings limits,
+  two-pot minimum) with tax year, source and check status; NCA maximum interest rates from the
+  repo rate; a calendar of yearly increases. Figures live in `reference/sa_figures_2026_27.yaml`.

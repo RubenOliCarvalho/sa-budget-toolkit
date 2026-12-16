@@ -32,6 +32,7 @@ START_HERE = {
         "Tells you what to transfer to each account the day after payday.",
         "Tracks spending against the plan, and shows your debt-free date.",
         "Works out the real price of your prepaid electricity from your receipts.",
+        "Lists this tax year's South African figures and limits, with their sources.",
     ],
     "steps_heading": "How to start (about 15 minutes)",
     "steps": [
@@ -48,6 +49,7 @@ START_HERE = {
         "The day after payday, make the transfers listed under the plan.",
         "List your debts on Debts to see when each one ends, and set your emergency fund "
         "and yearly costs on Savings.",
+        "On prepaid electricity? Log meter readings and top-ups on Electricity.",
         "During the month, log spending on the Log tab. The Month tab shows what's left in each group.",
         "At the end of the month, record what was actually left under Closed months (Month tab), "
         "then enter the new month's dates on Setup.",
@@ -416,4 +418,98 @@ SAVINGS = {
     "col_per_month": "Save per month",
     "sf_total": "Save per month in total",
     "sf_total_note": "Make sure your Budget covers this, as Yearly lines or one line in Savings.",
+}
+
+ELECTRICITY = {
+    "sheet_name": "Electricity",
+    "title": "Prepaid electricity",
+    "subtitle": "Your real price per unit and daily use, worked out from your own receipts and meter readings.",
+    "how_heading": "How to use it",
+    "how": [
+        "Read the units left on your meter (ideally daily, same time) and add a row with the date, time and reading.",
+        "When you buy electricity, add a row with what you paid and the units on the receipt. "
+        "If you also read the meter on that row, read it after loading the units.",
+        "Keep rows in date order. Missed days are fine: use is spread over the gap.",
+        "The price comes from your receipts, so it covers municipal, Eskom and sub-meter tariffs, "
+        "block tariffs and price increases (municipal: 1 July; Eskom: 1 April).",
+    ],
+    "summary_heading": "Summary",
+    "price_latest": "Price per unit, last top-up",
+    "price_recent": "Price per unit, last 90 days",
+    "use_recent": "Units a day, last 30 days",
+    "use_all": "Units a day, all readings",
+    "estimate": "Estimated cost per month",
+    "estimate_note": "Units a day (last 30 days) x 30.4 days x price (last 90 days).",
+    "budget": "Electricity line in your Budget",
+    "budget_diff": "Budget minus estimate",
+    "budget_note_over": "Your budget is higher than your use: you could lower it.",
+    "budget_note_under": "Your use costs more than you budgeted.",
+    "left_heading": "Units left",
+    "last_reading": "Last reading",
+    "units_left": "Units left (with top-ups since)",
+    "days_left": "Days of units left",
+    "run_out": "Runs out around",
+    "log_heading": "Readings and top-ups",
+    "col_date": "Date",
+    "col_time": "Time",
+    "col_reading": "Units on meter",
+    "col_paid": "Top-up paid",
+    "col_bought": "Units bought",
+    "col_notes": "Notes",
+    "col_used": "Units used",
+    "col_days": "Days",
+    "col_per_day": "Units a day",
+    "col_price": "Price per unit",
+    "col_helpers": "Working (leave alone)",
+    "h_when": "When",
+    "h_cum": "Units bought so far",
+    "h_last_reading": "Last reading",
+    "h_last_when": "Last reading at",
+    "h_last_cum": "Bought at last reading",
+    "h_last_price": "Last price",
+}
+
+REFERENCE = {
+    "sheet_name": "Reference",
+    "title": "Reference: South African figures",
+    "subtitle": "For information. Update after each Budget speech (February) and when the repo rate changes.",
+    "tax_year": "Tax year",
+    "checked_on": "Figures checked on",
+    "figures_heading": "Tax and savings limits",
+    "col_figure": "Figure",
+    "col_value": "Value",
+    "col_period": "Tax year",
+    "col_source": "Source",
+    "col_status": "Checked against",
+    "col_note": "Note",
+    "status_official": "Official source",
+    "status_secondary": "Secondary sources: check",
+    "nca_heading": "Maximum interest rates (National Credit Act)",
+    "nca_note": (
+        "The legal maximum depends on the type of credit and the repo rate when you took it. "
+        "Compare with the rates on your Debts tab."
+    ),
+    "repo": "Repo rate",
+    "repo_as_at": "As at",
+    "col_credit": "Type of credit",
+    "col_margin": "Repo rate plus",
+    "col_max": "Maximum per year",
+    "per_month": "per month",
+    "nca_more": (
+        "In duplum rule: interest and fees on a debt in arrears can't add up to more than the unpaid balance. "
+        "Debt review is done by NCR-registered debt counsellors (www.ncr.org.za); this workbook is not debt counselling."
+    ),
+    "calendar_heading": "When costs go up",
+    "col_when": "When",
+    "col_what": "What changes",
+    "calendar": [
+        ("January", "Medical aid increases; school fees, uniforms and stationery."),
+        ("February/March", "Budget speech; new tax tables; new tax year from 1 March."),
+        ("April", "Eskom direct electricity tariffs."),
+        ("July", "Municipal tariffs: electricity, water, rates."),
+        ("July to October", "Tax assessments: a refund is a lump sum for debt or the emergency fund."),
+        ("Policy anniversary", "Insurance premiums often rise 5-10% a year automatically."),
+        ("Lease renewal", "Rent usually rises 6-10%."),
+        ("November/December", "Bonuses and 13th cheques; early December payday, long gap to January."),
+    ],
 }

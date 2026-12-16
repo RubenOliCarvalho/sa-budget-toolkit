@@ -1,54 +1,119 @@
-# South African figures used by the workbook's Reference tab.
+# South African figures shown on the workbook's Reference tab.
 #
-# Every value must have a tax year and a source, and must be VERIFIED
-# against the source before release. Unverified values stay null.
-# Update each February/March after the Budget speech.
+# Every figure has a tax year (or "as at" date), a source and a check status.
+# Update each February/March after the Budget speech, and when the repo rate
+# changes. status: "official" = checked on the official source;
+# "secondary" = several secondary sources agree, official page not checked.
+# Checked: 2026-12-16.
 
-tax_year: "2026/27"   # 1 March 2026 to 28 February 2027
+tax_year: "2026/27"
+tax_year_note: "1 March 2026 to 28 February 2027"
+checked_on: "2026-12-16"
 
 figures:
-  uif_employee_rate:
-    value: null
-    unit: fraction
-    source: "Department of Employment and Labour / SARS"
-    verified: false
-  uif_monthly_earnings_ceiling:
-    value: null
-    unit: rand_per_month
+  - key: uif_rate
+    label: "UIF: employee contribution"
+    value: 0.01
+    format: pct
+    period: "2026/27"
     source: "Department of Employment and Labour"
-    verified: false
-  medical_credit_main_and_first_dependant:
-    value: null
-    unit: rand_per_month_each
-    source: "SARS"
-    verified: false
-  medical_credit_additional_dependant:
-    value: null
-    unit: rand_per_month_each
-    source: "SARS"
-    verified: false
-  ra_deduction_rate:
-    value: null
-    unit: fraction_of_income
-    source: "SARS"
-    verified: false
-  ra_deduction_annual_cap:
-    value: null
-    unit: rand_per_year
-    source: "SARS"
-    verified: false
-  tfsa_annual_limit:
-    value: null
-    unit: rand_per_year
-    source: "SARS"
-    verified: false
-  tfsa_lifetime_limit:
-    value: null
-    unit: rand
-    source: "SARS"
-    verified: false
-  two_pot_minimum_withdrawal:
-    value: null
-    unit: rand
-    source: "SARS"
-    verified: false
+    status: secondary
+    note: "The employer pays the same again."
+  - key: uif_ceiling
+    label: "UIF: monthly earnings ceiling"
+    value: 17712
+    format: rand
+    period: "2026/27"
+    source: "Department of Employment and Labour"
+    status: secondary
+    note: "So the most an employee pays is 1% of this a month."
+  - key: medical_credit_first_two
+    label: "Medical scheme fees tax credit: main member and first dependant (each, per month)"
+    value: 376
+    format: rand
+    period: "2026/27"
+    source: "SARS, Budget 2026 FAQ"
+    status: official
+    note: "Your employer should apply it in PAYE. Check your payslip."
+  - key: medical_credit_additional
+    label: "Medical scheme fees tax credit: each additional dependant (per month)"
+    value: 254
+    format: rand
+    period: "2026/27"
+    source: "SARS, Budget 2026 FAQ"
+    status: official
+    note: ""
+  - key: ra_rate
+    label: "Retirement fund contributions: deductible share of income"
+    value: 0.275
+    format: pct
+    period: "2026/27"
+    source: "SARS, Budget 2026 FAQ"
+    status: official
+    note: "Of the greater of remuneration or taxable income. Shared across all your retirement funds."
+  - key: ra_cap
+    label: "Retirement fund contributions: yearly deduction cap"
+    value: 430000
+    format: rand
+    period: "2026/27"
+    source: "SARS, Budget 2026 FAQ"
+    status: official
+    note: "Amounts above the limit carry forward to later years."
+  - key: tfsa_annual
+    label: "Tax-free savings: yearly contribution limit"
+    value: 46000
+    format: rand
+    period: "2026/27"
+    source: "SARS, Budget 2026 FAQ"
+    status: official
+    note: "Withdrawals don't give back allowance."
+  - key: tfsa_lifetime
+    label: "Tax-free savings: lifetime contribution limit"
+    value: 500000
+    format: rand
+    period: "2026/27"
+    source: "SARS, Budget 2026 FAQ"
+    status: official
+    note: ""
+  - key: tfsa_penalty
+    label: "Tax-free savings: tax on contributions above the limits"
+    value: 0.40
+    format: pct
+    period: "2026/27"
+    source: "SARS (Income Tax Act, section 12T)"
+    status: secondary
+    note: ""
+  - key: two_pot_minimum
+    label: "Two-pot: minimum savings-pot withdrawal"
+    value: 2000
+    format: rand
+    period: "2026/27"
+    source: "SARS, two-pot retirement system"
+    status: official
+    note: "Once per tax year, taxed at your marginal rate. A last resort, not a plan."
+
+repo_rate:
+  value: 0.0725
+  as_at: "2026-11-19"
+  source: "South African Reserve Bank, Monetary Policy Committee"
+  status: secondary
+
+# National Credit Act, Regulation 42, Table A: maximum interest = repo rate + margin (per year).
+nca_caps:
+  source: "National Credit Regulations, regulation 42 (Table A)"
+  status: secondary
+  per_year:
+    - label: "Mortgage agreements"
+      margin: 0.12
+    - label: "Credit facilities (credit cards, overdrafts, store cards)"
+      margin: 0.14
+    - label: "Unsecured credit transactions (most personal loans)"
+      margin: 0.21
+    - label: "Developmental credit"
+      margin: 0.27
+    - label: "Other credit agreements (for example, vehicle finance)"
+      margin: 0.17
+  per_month:
+    - label: "Short-term credit (up to R8,000, repaid within 6 months)"
+      rate: 0.05
+      note: "Per month on the first loan; lower on later loans within a year."

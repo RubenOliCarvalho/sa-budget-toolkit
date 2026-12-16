@@ -13,13 +13,14 @@ from openpyxl import Workbook
 
 from . import VERSION
 from .sample_data import EXAMPLE
-from .sheets import budget, debts, month, savings, setup, spending_log, start_here
+from .sheets import (budget, debts, electricity, month, reference, savings, setup,
+                     spending_log, start_here)
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 
 # Tabs in workbook order. Each module exposes build(wb, data).
-SHEETS = [start_here, setup, budget, month, spending_log, debts, savings]
+SHEETS = [start_here, setup, budget, month, spending_log, debts, savings, electricity, reference]
 
 BLANK = "sa-budget-toolkit-blank.xlsx"
 EXAMPLE_FILE = "sa-budget-toolkit-example.xlsx"
