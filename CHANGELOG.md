@@ -38,3 +38,6 @@ and the project uses [semantic versioning](https://semver.org/).
 - Reference tab: 2026/27 figures (UIF, medical tax credit, retirement and tax-free savings limits,
   two-pot minimum) with tax year, source and check status; NCA maximum interest rates from the
   repo rate; a calendar of yearly increases. Figures live in `reference/sa_figures_2026_27.yaml`.
+- The test suite can recalculate the workbooks in LibreOffice (headless) and in Microsoft Excel,
+  including Excel with South African separators. GitHub Actions now also runs the tests in LibreOffice.
+- `TESTING.md`: how to run each engine, and a manual checklist for Google Sheets (web and Android).

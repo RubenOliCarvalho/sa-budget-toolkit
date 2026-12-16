@@ -11,7 +11,7 @@ savings and prepaid electricity.
 > **A planning tool, not financial advice.** Check figures with SARS, your bank
 > and your providers.
 
-**Status:** early development (milestone M0). Not ready for use yet.
+**Status:** in development, heading for v0.1.0. Not ready for use yet.
 
 ## Download
 
@@ -36,6 +36,10 @@ Run the tests with:
 .venv\Scripts\python -m pytest
 ```
 
+The tests recalculate both workbooks and check the results against independent
+Python models. They can run in LibreOffice and Microsoft Excel too, and there is
+a manual checklist for Google Sheets: see [TESTING.md](TESTING.md).
+
 ## Project layout
 
 ```
@@ -47,6 +51,7 @@ generator/        Python code that builds the workbooks
   sample_data.py  fictional example person
 reference/        SA tax figures and limits, with sources
 tests/            build and formula tests
+tools/            recalculate a workbook in Excel or LibreOffice
 docs/             website (GitHub Pages)
 dist/             build output (git-ignored)
 ```
