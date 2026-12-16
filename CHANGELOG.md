@@ -6,6 +6,10 @@ and the project uses [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-16
+
+First release.
+
 ### Added
 - Project skeleton: generator package, licences, README, CI workflow.
 - Generator writes `dist/sa-budget-toolkit-blank.xlsx` with a "Start here" tab.
@@ -56,3 +60,6 @@ and the project uses [semantic versioning](https://semver.org/).
   Google Sheets: the range was stored with a leading "=".
 - Google Sheets instructions now say to use the United Kingdom locale, and that Sheets doesn't
   keep the sheet protection.
+
+[Unreleased]: https://github.com/RubenOliCarvalho/sa-budget-toolkit/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/RubenOliCarvalho/sa-budget-toolkit/releases/tag/v0.1.0

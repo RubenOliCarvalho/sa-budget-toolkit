@@ -11,7 +11,7 @@ savings and prepaid electricity.
 > **A planning tool, not financial advice.** Check figures with SARS, your bank
 > and your providers.
 
-**Status:** in development, heading for v0.1.0. Not ready for use yet.
+**Status:** v0.1.0, the first release.
 
 ## Download
 
