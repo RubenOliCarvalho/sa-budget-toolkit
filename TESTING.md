@@ -28,30 +28,32 @@ are for the example; small rounding differences (a cent) are fine.
 1. Go to sheets.google.com, then **File → Import → Upload** the example file
    and choose **Replace spreadsheet** (or open it from Google Drive and choose
    **Open with Google Sheets**).
-2. **File → Settings → Locale: South Africa.** Reload the page.
+2. **File → Settings → Locale: United Kingdom** (South Africa isn't offered). Reload the page.
 3. Check that no cell shows `#ERROR!`, `#REF!`, `#N/A`, `#VALUE!` or `#DIV/0!`
    on any tab.
-4. **Budget:** money left after the plan **R 1 728,00** (6,8%); Check says
-   **OK**. Transfers: Savings pocket R 500, Emergency fund R 1 000,
-   Groceries pocket R 3 650; Stays in Main account R 20 200.
-5. **Setup:** Carried over from last month **R 350,00**.
-6. **Month:** Living costs spent so far **R 3 024,00**; projected money left
-   **R 1 728,00**.
+4. **Budget:** money left after the plan **R 1,728.00** (6.8%); Check says
+   **OK**. Transfers: Savings pocket R 500, Emergency fund R 1,000,
+   Groceries pocket R 3,650; Stays in Main account R 20,200.
+5. **Setup:** Carried over from last month **R 350.00**.
+6. **Month:** Living costs spent so far **R 3,024.00**; projected money left
+   **R 1,728.00**.
 7. **Debts:** Debt-free in **October 2029**; interest and fees about
-   **R 17 124,08**. Change Method to **Snowball**: the order changes and the
+   **R 17,124.08**. Change Method to **Snowball**: the order changes and the
    note under Method changes. Set it back to Avalanche.
-8. **Savings:** essential costs **R 21 722,00**; **56** months to the target.
-9. **Electricity:** price per unit (90 days) about **R 3,46**; units a day
-   about **6,2**; estimated cost about **R 651**; runs out around
+8. **Savings:** essential costs **R 21,722.00**; **56** months to the target.
+9. **Electricity:** price per unit (90 days) about **R 3.46**; units a day
+   about **6.2**; estimated cost about **R 651**; runs out around
    **1 Feb 2027**.
 10. Dropdowns work: a "Save in" cell on Budget lists the account names from
     Setup; a Group cell on Log lists the 8 groups and the transfer option.
-11. Type over a formula cell (for example Budget → Per month): Sheets should
-    warn that the range is protected. Typing in a blue cell works.
-12. Type `1234,5` in an empty Amount cell on Budget: it shows **R 1 234,50**.
+11. Known limit: Google Sheets doesn't import sheet protection, so formula
+    cells can be typed over. Check that "Start here" and the website say so.
+12. Type `1234.5` in an empty Amount cell on Budget: it shows **R 1,234.50**.
     Clear it again.
 
-### Google Sheets on Android
+### Google Sheets on Android (optional)
+
+The workbook is designed for desktop use; the phone app is not a supported target. Check only that it opens without errors.
 
 1. Open the converted spreadsheet in the Google Sheets app.
 2. Repeat steps 3, 4, 10 and 11 above.

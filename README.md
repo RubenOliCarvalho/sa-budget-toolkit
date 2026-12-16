@@ -4,7 +4,7 @@ A free Excel budget workbook for salaried South Africans. Plan each rand of
 your pay on payday, see the money left after the plan, and track your debts,
 savings and prepaid electricity.
 
-- Works in Microsoft Excel, Google Sheets (including on Android) and LibreOffice.
+- Works in Microsoft Excel, LibreOffice and Google Sheets. Designed for use on a computer.
 - No macros, no external links. Works offline.
 - Your numbers never leave your device.
 

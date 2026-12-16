@@ -64,6 +64,10 @@ START_HERE = {
         "Don't insert or delete rows. Every section has spare rows that are "
         "already counted in the totals. Rename or clear a line instead."
     ),
+    "sheets_text": (
+        "Using Google Sheets? It doesn't keep the protection, so formulas can be typed over. "
+        "Type only in the blue cells. Set File > Settings > Locale to United Kingdom."
+    ),
     "privacy_heading": "Privacy",
     "disclaimer_heading": "Disclaimer",
     "about_heading": "About",

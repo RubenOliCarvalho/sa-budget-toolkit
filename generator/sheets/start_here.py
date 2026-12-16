@@ -61,6 +61,7 @@ def build(wb: Workbook, data: dict | None = None) -> None:
 
     put(T["rows_heading"], s.heading)
     put(T["rows_text"])
+    put(T["sheets_text"], s.note)
     gap()
 
     put(T["privacy_heading"], s.heading)

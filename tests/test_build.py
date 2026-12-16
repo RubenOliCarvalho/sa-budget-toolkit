@@ -45,3 +45,22 @@ def test_conditional_formats_have_a_visible_fill(tmp_path):
                 assert fill is not None and fill.bgColor.rgb not in (None, "00000000"), (ws.title, cf.sqref)
                 found += 1
     assert found >= 6
+
+
+def test_dropdowns_are_valid_for_google_sheets(tmp_path):
+    """Range dropdowns must be stored without a leading '=' (Google Sheets drops them otherwise),
+    and every dropdown must point at a real range or a quoted list."""
+    path = save(build_workbook(), tmp_path / "blank.xlsx")
+    wb = load_workbook(path)
+    lists = 0
+    for ws in wb.worksheets:
+        for dv in ws.data_validations.dataValidation:
+            if dv.type != "list":
+                continue
+            lists += 1
+            f = dv.formula1
+            assert not f.startswith("="), (ws.title, f)
+            if not f.startswith('"'):
+                sheet, rng = f.split("!")
+                assert sheet in wb.sheetnames, (ws.title, f)
+    assert lists >= 5

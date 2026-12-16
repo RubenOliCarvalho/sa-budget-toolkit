@@ -62,7 +62,7 @@ def list_validation(ws, cells, source, prompt=None):
     if isinstance(source, list):
         formula1 = '"' + ",".join(source) + '"'
     else:
-        formula1 = "=" + source
+        formula1 = source          # no leading "=": Google Sheets rejects it
     dv = DataValidation(type="list", formula1=formula1, allow_blank=True)
     dv.showErrorMessage = True
     if prompt:

@@ -210,6 +210,8 @@ nav .nav-cta:hover { color: #fff; background: var(--accent-dark); }
 }
 .callout ol { padding-left: 1.2em; margin: 0 0 12px; }
 .callout p { margin: 0; color: var(--muted); font-size: .95rem; }
+.callout .callout-lead { margin: 0 0 10px; }
+.callout .note-sheets { margin-top: 12px; padding: 10px 12px; background: var(--amber); border-radius: 8px; color: var(--ink); }
 
 /* ---- FAQ --------------------------------------------------------------- */
 

@@ -52,3 +52,7 @@ and the project uses [semantic versioning](https://semver.org/).
 ### Fixed
 - Conditional highlights (low buffer, housing over 30%, month pace, debts check) were invisible
   in Excel because the fill colour was stored in the wrong field.
+- Dropdowns that list account names ("Save in" on Budget, "Paid from" on Log) didn't work in
+  Google Sheets: the range was stored with a leading "=".
+- Google Sheets instructions now say to use the United Kingdom locale, and that Sheets doesn't
+  keep the sheet protection.
